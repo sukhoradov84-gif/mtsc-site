@@ -55,29 +55,66 @@
     });
   }
 
-  const cookie = document.getElementById('cookieBanner');
-  const accept = document.getElementById('acceptCookies');
+  // Cookie and analytical consent. A historical "seen" flag is never consent.
+  const config = window.MTSK_SITE_CONFIG || {};
+  const counterId = Number(config.metrikaCounterId) || 0;
+  const analyticsReady = config.metrikaEnabled === true && config.analyticsPolicyApproved === true && Number.isSafeInteger(counterId) && counterId > 0;
+  const ackKey = 'mtsc_cookie_notice_ack_v2';
+  const choiceKey = 'mtsc_cookie_analytics_choice_v1';
+  const readStorage = (k) => { try { return window.localStorage.getItem(k); } catch { return null; } };
+  const writeStorage = (k,v) => { try { window.localStorage.setItem(k,v); } catch { /* visitor may disable localStorage */ } };
+  let banner = document.getElementById('cookieBanner');
+  if (!banner) {
+    // Same notice on legal pages, which otherwise had no controls.
+    banner = document.createElement('aside');
+    banner.id = 'cookieBanner';
+    banner.className = 'cookie-banner';
+    banner.setAttribute('aria-labelledby','cookieTitle');
+    banner.hidden = true;
+    banner.innerHTML = '<div class="cookie-badge" aria-hidden="true">◉</div><div class="cookie-text"><h2 id="cookieTitle">Cookie, аналитика и персональные данные</h2><p>Техническая отметка запоминает ваш выбор. Аналитика не подключена; в дальнейшем она может запускаться только после вашего отдельного согласия. <a href="cookies.html">О технологиях</a> · <a href="policy.html">Политика ПДн</a>.</p></div><div class="cookie-actions"><button class="btn btn-cookie btn-cookie-neutral" id="acceptCookies" type="button">Только необходимые</button><button class="btn btn-cookie btn-cookie-allow" id="allowAnalytics" type="button" hidden>Разрешить аналитику</button></div>';
+    document.body.appendChild(banner);
+  }
+  const deny = document.getElementById('acceptCookies');
+  const allow = document.getElementById('allowAnalytics');
   const reopen = document.getElementById('showCookieSettings');
-  const storageKey = 'mtsc_cookie_notice_ack_v2';
-  const safeGet = () => { try { return window.localStorage.getItem(storageKey); } catch { return null; } };
-  const safeSet = () => { try { window.localStorage.setItem(storageKey, 'seen'); } catch { /* private browsing: show on next visit */ } };
-  if (cookie && accept) {
-    if (safeGet() !== 'seen') cookie.hidden = false;
-    accept.addEventListener('click', () => { safeSet(); cookie.hidden = true; });
+  let booted = false;
+  const startMetrika = () => {
+    if (!analyticsReady || booted || readStorage(choiceKey) !== 'yes') return;
+    booted = true;
+    // Official async loader; only invoked after a positive choice.
+    window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const script = document.createElement('script');
+    script.async = true; script.src = 'https://mc.yandex.ru/metrika/tag.js';
+    document.head.appendChild(script);
+    window.ym(counterId,'init',{clickmap:false,trackLinks:false,accurateTrackBounce:true,webvisor:false});
+  };
+  if (banner && deny) {
+    if (allow) allow.hidden = !analyticsReady;
+    deny.textContent = analyticsReady ? 'Только необходимые' : 'Понятно';
+    const prevChoice = readStorage(choiceKey);
+    if (!analyticsReady ? readStorage(ackKey) !== 'seen' : (prevChoice !== 'yes' && prevChoice !== 'no')) banner.hidden = false;
+    if (analyticsReady && prevChoice === 'yes') startMetrika();
+    deny.addEventListener('click',() => {
+      const hadAnalytics = booted;
+      writeStorage(choiceKey,'no'); writeStorage(ackKey,'seen');
+      banner.hidden = true;
+      if (hadAnalytics) window.location.reload(); // Stop ongoing tracking on the new page.
+    });
+    allow?.addEventListener('click',() => {
+      if (!analyticsReady) return;
+      writeStorage(choiceKey,'yes'); writeStorage(ackKey,'seen');
+      banner.hidden = true; startMetrika();
+    });
   }
-  if (cookie && window.location.hash === '#cookie-settings') {
-    // Landing from a legal page: open controls even if the notice was previously acknowledged.
-    cookie.hidden = false;
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  if (banner && window.location.hash === '#cookie-settings') {
+    banner.hidden = false;
+    try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch { }
   }
-  if (reopen) reopen.addEventListener('click', () => {
-    if (!cookie) {
-      // The legal pages have no banner of their own; show the controls on the main page.
-      window.location.href = 'index.html#cookie-settings';
-      return;
-    }
-    cookie.hidden = false;
-    cookie.scrollIntoView({block:'end'});
-    accept?.focus();
-  });
+  reopen?.addEventListener('click',() => { banner.hidden = false; banner.scrollIntoView({block:'end'}); deny?.focus(); });
+  // Events contain only type of contact, never phone/email or user data.
+  document.querySelectorAll('a[href^="tel:"],a[href^="mailto:"]').forEach(link => link.addEventListener('click',() => {
+    if (!analyticsReady || !booted || readStorage(choiceKey) !== 'yes') return;
+    try { window.ym(counterId,'reachGoal',link.href.startsWith('tel:') ? 'phone_click' : 'email_click'); } catch { /* analytics is optional */ }
+  }));
 })();
