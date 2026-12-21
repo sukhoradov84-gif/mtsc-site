@@ -41,9 +41,9 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="container hero-layout">
         <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> МЕДИЦИНСКОЕ ОБОРУДОВАНИЕ · СЕРВИС И РЕМОНТ</div>
+          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> СЕРВИС МЕДИЦИНСКОЙ ТЕХНИКИ</div>
           <h1 id="heroTitle">Работаем, чтобы<br><strong>оборудование лечило.</strong></h1>
-          <p>Техническое обслуживание, диагностика, ремонт и поставка медицинских изделий. Работаем в Санкт-Петербурге, Ленинградской области и регионах России.</p>
+          <p>Обслуживаем, диагностируем, ремонтируем и поставляем медицинское оборудование для лечебных учреждений. Санкт-Петербург, Ленинградская область и регионы России.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contacts">Связаться с нами <span aria-hidden="true">↗</span></a>
             <a class="hero-text-link" href="#services">Посмотреть услуги <span aria-hidden="true">↓</span></a>
@@ -54,30 +54,77 @@
             <div><strong>100+</strong><span>лечебных учреждений</span></div>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Направления работы МТСК">
-          <div class="visual-header"><span class="small-square" aria-hidden="true"></span> ТОЧНОСТЬ. ОТВЕТСТВЕННОСТЬ. СЕРВИС.</div>
-          <div class="visual-service">
-            <span class="visual-number">01</span><div><h2>Техническое<br>обслуживание</h2><p>Плановые работы и контроль состояния</p></div>
-          </div>
-          <div class="visual-service">
-            <span class="visual-number">02</span><div><h2>Диагностика<br>и ремонт</h2><p>От выявления причин до восстановления</p></div>
-          </div>
-          <div class="visual-service">
-            <span class="visual-number">03</span><div><h2>Поставка<br>оборудования</h2><p>Подбор, монтаж и ввод в эксплуатацию</p></div>
-          </div>
-          <span class="visual-caption">МТСК / Санкт-Петербург</span>
-        </div>
+        <figure class="hero-photo-frame">
+          <img class="hero-photo" src="assets/engineer-work.webp" width="1400" height="933" alt="Инженер работает с техническим оборудованием в лаборатории; иллюстративная фотография" fetchpriority="high" decoding="async">
+          <figcaption class="hero-photo-credit">Иллюстративное фото · ThisIsEngineering / Pexels</figcaption>
+        </figure>
       </div>
       <div class="hero-bottom-accent" aria-hidden="true"></div>
+    </section>
+
+    <!-- B / Понятные маршруты для лечебных учреждений -->
+    <section class="task-routes" id="tasks" aria-labelledby="tasksTitle">
+      <div class="container">
+        <div class="task-routes-head">
+          <div>
+            <p class="section-kicker">СЕРВИС ПО ЗАДАЧЕ</p>
+            <h2 id="tasksTitle">С чего начнём?</h2>
+          </div>
+          <p>Выберите направление — ниже покажем, какие работы выполняем и как связаться с нашей командой.</p>
+        </div>
+        <div class="task-routes-grid">
+          <a class="task-route" href="#service-maintenance">
+            <span class="task-route-index">01 / ПЛАНОВЫЕ РАБОТЫ</span>
+            <strong>ТО по договору</strong>
+            <span class="task-route-desc">Регламентное обслуживание и поддержание оборудования в рабочем состоянии.</span>
+            <span class="task-route-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="task-route" href="#service-repair">
+            <span class="task-route-index">02 / ВОССТАНОВЛЕНИЕ</span>
+            <strong>Диагностика и ремонт</strong>
+            <span class="task-route-desc">Поиск неисправности, восстановление работоспособности и сервисная поддержка.</span>
+            <span class="task-route-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="task-route" href="#supply-section">
+            <span class="task-route-index">03 / ОСНАЩЕНИЕ</span>
+            <strong>Поставка и монтаж</strong>
+            <span class="task-route-desc">Подбор медицинских изделий, монтаж и ввод в эксплуатацию.</span>
+            <span class="task-route-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- C / Краткий блок доверия, полный комплект ниже в разделе «Документы» -->
+    <section class="corporate-proof" aria-labelledby="corporateProofTitle">
+      <div class="container corporate-proof-grid">
+        <div class="corporate-proof-intro">
+          <p class="section-kicker">КОМПЕТЕНЦИИ И ДОКУМЕНТЫ</p>
+          <h2 id="corporateProofTitle">Профиль подтверждён документами</h2>
+          <p>Лицензии, сертификат и аттестат аккредитации открыты для проверки. Без регистрации и запроса через форму.</p>
+          <a class="proof-all-link" href="#documents">Все документы <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="corporate-proof-list">
+          <a class="credential-link" href="docs/Выписка_из_реестра_лицензий_ТО_МИ_ООО_МТСК.pdf" data-pdf-title="Выписка из реестра лицензий по ТО медицинских изделий" target="_blank" rel="noopener" type="application/pdf">
+            <span class="credential-kind">ЛИЦЕНЗИЯ</span><strong>Техническое обслуживание медицинских изделий</strong><span class="credential-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="credential-link" href="docs/ИСО_134852017_МТСК.pdf" data-pdf-title="Сертификат ISO 13485:2017" target="_blank" rel="noopener" type="application/pdf">
+            <span class="credential-kind">СЕРТИФИКАТ</span><strong>ISO 13485:2017</strong><span class="credential-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="credential-link" href="docs/Аттестат_аккредитации_метрологии_КТС_МИ_МТСК.pdf" data-pdf-title="Аттестат аккредитации по метрологии КТС МИ" target="_blank" rel="noopener" type="application/pdf">
+            <span class="credential-kind">АККРЕДИТАЦИЯ</span><strong>Метрология и КТС медицинских изделий</strong><span class="credential-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="section services" id="services" aria-labelledby="servicesTitle">
       <div class="container">
         <div class="section-heading"><div><p class="section-kicker">ЧТО МЫ ДЕЛАЕМ</p><h2 id="servicesTitle">Полный цикл сервиса<br>медицинских изделий</h2></div><p>От диагностики и планового обслуживания до ремонта и поставки оборудования для лечебных учреждений.</p></div>
         <div class="service-grid">
-          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7l9 4 9-4-9-4Zm-9 9 9 4 9-4M3 17l9 4 9-4"/></svg></div><span class="service-num">01</span><h3>Техническое обслуживание</h3><p>Плановое ТО по регламенту производителя. Проверка, калибровка, замена расходных материалов.</p></article>
+          <article class="service-card" id="service-maintenance"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7l9 4 9-4-9-4Zm-9 9 9 4 9-4M3 17l9 4 9-4"/></svg></div><span class="service-num">01</span><h3>Техническое обслуживание</h3><p>Плановое ТО по регламенту производителя. Проверка, калибровка, замена расходных материалов.</p></article>
           <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></div><span class="service-num">02</span><h3>Диагностика</h3><p>Выявление неисправностей с помощью специализированного оборудования. Заключение по состоянию техники.</p></article>
-          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6 4 16l4 4L18 10M13 3l8 8M3 21l4-1"/></svg></div><span class="service-num">03</span><h3>Ремонт</h3><p>Устранение неисправностей любой сложности. Аварийный выезд в течение 24 часов.</p></article>
+          <article class="service-card" id="service-repair"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6 4 16l4 4L18 10M13 3l8 8M3 21l4-1"/></svg></div><span class="service-num">03</span><h3>Ремонт</h3><p>Устранение неисправностей любой сложности. Аварийный выезд в течение 24 часов.</p></article>
           <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 11h10M12 6v10"/></svg></div><span class="service-num">04</span><h3>Монтаж и ввод в эксплуатацию</h3><p>Установка нового оборудования, подключение, настройка и обучение персонала.</p></article>
           <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><span class="service-num">05</span><h3>Сервисная поддержка</h3><p>Сервисные контракты с фиксированными условиями. Приоритетное обслуживание и выделенный инженер.</p></article>
           <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><span class="service-num">06</span><h3>Поставка медицинских изделий</h3><p>Подбираем и организуем поставку медицинских изделий под задачи учреждения — с учётом назначения, условий эксплуатации и требований к оснащению.</p></article>

@@ -32,7 +32,7 @@
   const closeButton = document.getElementById('pdfModalClose');
   let lastDocTrigger = null;
   if (modal && frame && title && separate && closeButton && typeof modal.showModal === 'function') {
-    document.querySelectorAll('.doc-card').forEach((a) => a.addEventListener('click', (e) => {
+    document.querySelectorAll('.doc-card, .credential-link').forEach((a) => a.addEventListener('click', (e) => {
       // Preserve native open-in-new-tab context-menu and modified clicks.
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
