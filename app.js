@@ -58,7 +58,7 @@
   const cookie = document.getElementById('cookieBanner');
   const accept = document.getElementById('acceptCookies');
   const reopen = document.getElementById('showCookieSettings');
-  const storageKey = 'mtsc_cookie_notice_ack_v1';
+  const storageKey = 'mtsc_cookie_notice_ack_v2';
   const safeGet = () => { try { return window.localStorage.getItem(storageKey); } catch { return null; } };
   const safeSet = () => { try { window.localStorage.setItem(storageKey, 'seen'); } catch { /* private browsing: show on next visit */ } };
   if (cookie && accept) {
