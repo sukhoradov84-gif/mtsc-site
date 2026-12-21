@@ -65,5 +65,19 @@
     if (safeGet() !== 'seen') cookie.hidden = false;
     accept.addEventListener('click', () => { safeSet(); cookie.hidden = true; });
   }
-  if (cookie && reopen) reopen.addEventListener('click', () => { cookie.hidden = false; cookie.scrollIntoView({block:'end'}); accept?.focus(); });
+  if (cookie && window.location.hash === '#cookie-settings') {
+    // Landing from a legal page: open controls even if the notice was previously acknowledged.
+    cookie.hidden = false;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  if (reopen) reopen.addEventListener('click', () => {
+    if (!cookie) {
+      // The legal pages have no banner of their own; show the controls on the main page.
+      window.location.href = 'index.html#cookie-settings';
+      return;
+    }
+    cookie.hidden = false;
+    cookie.scrollIntoView({block:'end'});
+    accept?.focus();
+  });
 })();
