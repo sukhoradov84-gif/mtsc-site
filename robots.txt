@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mtsc.pro/sitemap.xml
