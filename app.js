@@ -66,7 +66,7 @@
     banner.className = 'cookie-banner';
     banner.setAttribute('aria-labelledby','cookieTitle');
     banner.hidden = true;
-    banner.innerHTML = '<div class="cookie-badge" aria-hidden="true">◉</div><div class="cookie-text"><h2 id="cookieTitle">Cookie, аналитика и персональные данные</h2><p>Техническая отметка запоминает ваш выбор. Аналитика не подключена; в дальнейшем она может запускаться только после вашего отдельного согласия. <a href="cookies.html">О технологиях</a> · <a href="policy.html">Политика ПДн</a>.</p></div><div class="cookie-actions"><button class="btn btn-cookie btn-cookie-neutral" id="acceptCookies" type="button">Только необходимые</button><button class="btn btn-cookie btn-cookie-allow" id="allowAnalytics" type="button" hidden>Разрешить аналитику</button></div>';
+    banner.innerHTML = '<div class="cookie-badge" aria-hidden="true">◉</div><div class="cookie-text"><h2 id="cookieTitle">Cookie, аналитика и персональные данные</h2><p>Техническая отметка запоминает ваш выбор. Аналитика запускается только после вашего отдельного согласия. <a href="cookies.html">О технологиях</a> · <a href="policy.html">Политика ПДн</a> · <a href="consent.html">Согласие на аналитику</a>.</p></div><div class="cookie-actions"><button class="btn btn-cookie btn-cookie-neutral" id="acceptCookies" type="button">Только необходимые</button><button class="btn btn-cookie btn-cookie-allow" id="allowAnalytics" type="button" hidden>Разрешить аналитику</button></div>';
     document.body.appendChild(banner);
   }
   const deny = document.getElementById('acceptCookies');
