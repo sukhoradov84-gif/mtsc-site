@@ -106,8 +106,22 @@
     try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch { }
   }
   reopen?.addEventListener('click',() => { banner.hidden = false; banner.scrollIntoView({block:'end'}); deny?.focus(); });
-  document.querySelectorAll('a[href^="tel:"],a[href^="mailto:"]').forEach(link => link.addEventListener('click',() => {
+  // Event goals (no user fields or link values). They are clicks, NOT completed calls, emails or contracts.
+  // Counter goals must be configured with these exact identifiers in the corporate Yandex Metrica account.
+  const goal = (name) => {
     if (!analyticsReady || !booted || readStorage(choiceKey) !== 'yes') return;
-    try { window.ym(counterId,'reachGoal',link.href.startsWith('tel:') ? 'phone_click' : 'email_click'); } catch { }
-  }));
+    try { window.ym(counterId, 'reachGoal', name); } catch { /* analytics is optional */ }
+  };
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const link = target?.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('tel:')) return goal('phone_click');
+    if (href.startsWith('mailto:')) return goal('email_click');
+    if (link.matches('.doc-card, .credential-link') || href.toLowerCase().endsWith('.pdf')) return goal('document_open');
+    if (link.matches('.service-card-cta')) return goal('service_contact_click');
+    if (href === '#contacts') return goal('contacts_nav_click');
+    if (href === '#supply-section') return goal('supply_interest_click');
+  });
 })();
