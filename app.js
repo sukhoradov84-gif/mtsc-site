@@ -83,6 +83,12 @@
     document.head.appendChild(script);
     window.ym(counterId,'init',{clickmap:false,trackLinks:false,accurateTrackBounce:true,webvisor:false});
   };
+  window.addEventListener('storage', e => {
+    if (booted && (e.key === choiceKey || e.key === null) && readStorage(choiceKey) !== 'yes') window.location.reload();
+  });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted && booted && readStorage(choiceKey) !== 'yes') window.location.reload();
+  });
   if (banner && deny) {
     if (allow) allow.hidden = !analyticsReady;
     deny.textContent = analyticsReady ? 'Только необходимые' : 'Понятно';
@@ -91,7 +97,8 @@
     if (analyticsReady && prevChoice === 'yes') startMetrika();
     deny.addEventListener('click',() => {
       const hadAnalytics = booted;
-      writeStorage(choiceKey,'no'); writeStorage(ackKey,'seen');
+      if (analyticsReady) writeStorage(choiceKey,'no');
+      writeStorage(ackKey,'seen');
       banner.hidden = true;
       if (hadAnalytics) window.location.reload();
     });
@@ -121,7 +128,7 @@
     if (href.startsWith('mailto:')) return goal('email_click');
     if (link.matches('.doc-card, .credential-link') || href.toLowerCase().endsWith('.pdf')) return goal('document_open');
     if (link.matches('.service-card-cta')) return goal('service_contact_click');
-    if (href === '#contacts') return goal('contacts_nav_click');
-    if (href === '#supply-section') return goal('supply_interest_click');
+    if (href === '#contacts' || href === 'index.html#contacts') return goal('contacts_nav_click');
+    if (href === '#supply-section' || href === 'index.html#supply-section') return goal('supply_interest_click');
   });
 })();
